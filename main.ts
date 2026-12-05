@@ -1,10 +1,12 @@
-// THE WORLD IN ONE DAY — Saturday, 5 December 2026.
+// THE WORLD IN ONE DAY — Saturday, 5 December 2026 (revision r2).
 //
 // Entry program for make.fun bounty news-image-20261205. The front page is
-// drawn ahead of time by build.py (Python + Pillow) and shipped in this
-// repository as entry.png: thirty verified stories from Saturday
-// 5 December 2026 across six continents, with a pinned world map, a date
-// check box, and a source plus status chip on every story.
+// drawn ahead of time by work/build_r2.py (Python + Pillow) and shipped in
+// this repository as entry.png: twenty-seven verified stories from Saturday
+// 5 December 2026 across six continents — eleven scene cards with a
+// WHY IT MATTERS line on the three heroes, a UTC timeline, a numbers strip,
+// a pinned world map, sixteen sourced briefs, and a DATE CHECK footer that
+// names the 3–4 December items deliberately left out.
 //
 // This program (Node 22, standard library only, no network) checks the
 // shipped image against the contest limits and copies it byte-for-byte to
@@ -18,8 +20,11 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // The front page this entry stands behind, pinned by digest so a swapped
-// or corrupted image can never be submitted by accident.
-const PINNED_SHA256 = '9a30f66e247333f551f384a7526ed4893e9d8c18849c5c66b0eaf5e80d48d4f6';
+// or corrupted image can never be submitted by accident. Revision r2
+// rebuilt the page in the live top-10 architecture after the first entry
+// ranked 7,576 of 8,716: giant date masthead, scene cards, DATE CHECK
+// footer. The digest below pins that revised page.
+const PINNED_SHA256 = '3190a2631cf0b85314a496d37157b7b037605c49a0a4706e96554141f12c8479';
 const SIZE_LIMIT_BYTES = 1048576; // contest cap: 1 MiB
 const PAGE_WIDTH = 1024;
 const PAGE_HEIGHT = 1024;
