@@ -1,14 +1,16 @@
-// THE WORLD IN ONE DAY — Saturday, 5 December 2026 (revision r3).
+// THE WORLD IN ONE DAY — Saturday, 5 December 2026 (revision r4).
 //
 // Entry program for make.fun bounty news-image-20261205. The front page is
-// drawn ahead of time with Python + Pillow and shipped in this repository
-// as entry.png: thirty-seven stories from Saturday 5 December 2026 across
-// six continents. Three lead stories (Ukraine, the Reko Diq siege, Gaza's
-// flooded camps), ten illustrated cards, a pinned world map, a UTC
-// timeline of the day, a numbers strip, a 24-story also list, and a date
-// check that openly excludes the F-16 crash and the Fujian tunnel fire as
-// 4 December events. Every story carries its source and a status chip
-// (CONFIRMED, OFFICIAL, REPORTED or CLAIM).
+// drawn ahead of time with Python + Pillow (build.py) and shipped in this
+// repository as entry.png: thirty-four stories from Saturday 5 December
+// 2026 across six continents and space. Three lead stories (Ukraine, the
+// Reko Diq siege, the Fort Hood execution), ten illustrated cards, a
+// pinned world map, a UTC timeline of the day, a numbers strip, a
+// 21-story also list, and a date check that openly excludes the F-16
+// crash, the Fujian tunnel fire and the US payrolls release as 4 December
+// events. Every story carries its source and a status chip (CONFIRMED,
+// OFFICIAL, REPORTED or CLAIM); the Sudan drone toll is shown as the
+// disputed 23–35 range the reporting supports.
 //
 // This program (Node 22, standard library only, no network) verifies the
 // shipped image against the contest limits and copies it byte-for-byte to
@@ -23,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 
 // The exact front page this revision stands behind, pinned by digest so a
 // swapped or corrupted image can never be submitted by accident.
-const PINNED_SHA256 = 'b83132b1343bd8b02102e153dbbd4774e9398500e80426abc44748b97c2fb0bd';
+const PINNED_SHA256 = '1b0ba1532331d821de7bc057d04bd34ef17d9747f9db61cc51e44394651d36bb';
 const SIZE_LIMIT_BYTES = 1048576; // contest cap: 1 MiB
 const PAGE_WIDTH = 1024;
 const PAGE_HEIGHT = 1024;
