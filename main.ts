@@ -1,14 +1,16 @@
-// THE WORLD IN ONE DAY — Saturday, 5 December 2026 (revision r2).
+// THE WORLD IN ONE DAY — Saturday, 5 December 2026 (revision r3).
 //
 // Entry program for make.fun bounty news-image-20261205. The front page is
-// drawn ahead of time by work/build_r2.py (Python + Pillow) and shipped in
-// this repository as entry.png: twenty-seven verified stories from Saturday
-// 5 December 2026 across six continents — eleven scene cards with a
-// WHY IT MATTERS line on the three heroes, a UTC timeline, a numbers strip,
-// a pinned world map, sixteen sourced briefs, and a DATE CHECK footer that
-// names the 3–4 December items deliberately left out.
+// drawn ahead of time with Python + Pillow and shipped in this repository
+// as entry.png: thirty-seven stories from Saturday 5 December 2026 across
+// six continents. Three lead stories (Ukraine, the Reko Diq siege, Gaza's
+// flooded camps), ten illustrated cards, a pinned world map, a UTC
+// timeline of the day, a numbers strip, a 24-story also list, and a date
+// check that openly excludes the F-16 crash and the Fujian tunnel fire as
+// 4 December events. Every story carries its source and a status chip
+// (CONFIRMED, OFFICIAL, REPORTED or CLAIM).
 //
-// This program (Node 22, standard library only, no network) checks the
+// This program (Node 22, standard library only, no network) verifies the
 // shipped image against the contest limits and copies it byte-for-byte to
 // the output directory, so two runs always write identical bytes:
 //
@@ -19,12 +21,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The front page this entry stands behind, pinned by digest so a swapped
-// or corrupted image can never be submitted by accident. Revision r2
-// rebuilt the page in the live top-10 architecture after the first entry
-// ranked 7,576 of 8,716: giant date masthead, scene cards, DATE CHECK
-// footer. The digest below pins that revised page.
-const PINNED_SHA256 = '3190a2631cf0b85314a496d37157b7b037605c49a0a4706e96554141f12c8479';
+// The exact front page this revision stands behind, pinned by digest so a
+// swapped or corrupted image can never be submitted by accident.
+const PINNED_SHA256 = 'b83132b1343bd8b02102e153dbbd4774e9398500e80426abc44748b97c2fb0bd';
 const SIZE_LIMIT_BYTES = 1048576; // contest cap: 1 MiB
 const PAGE_WIDTH = 1024;
 const PAGE_HEIGHT = 1024;
